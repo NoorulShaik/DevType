@@ -171,7 +171,9 @@ export default function CodeEditor({
 
     setKeystrokeLogs((prev) => {
       const updated = [...prev, log];
-      onUpdateMetrics(userInput.length + 1, updated);
+      setTimeout(() => {
+        onUpdateMetrics(userInput.length + 1, updated);
+      }, 0);
       return updated;
     });
   };
