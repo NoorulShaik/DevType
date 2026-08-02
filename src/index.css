@@ -1,0 +1,181 @@
+@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+:root {
+  /* Default Dracula Theme */
+  --bg-primary: #1e1e2e;
+  --bg-secondary: #181825;
+  --bg-editor: #11111b;
+  --text-main: #cdd6f4;
+  --text-muted: #6c7086;
+  --text-subtle: #45475a;
+  
+  --color-accent: #cba6f7;
+  --color-cyan: #89dceb;
+  --color-pink: #f5c2e7;
+  --color-yellow: #f9e2af;
+  --color-correct: #a6e3a1;
+  --color-error: #f38ba8;
+  --color-extra: #fab387;
+  --color-untyped: #585b70;
+
+  --caret-color: #f5e0dc;
+  --border-color: #313244;
+}
+
+[data-theme="one_dark"] {
+  --bg-primary: #21252b;
+  --bg-secondary: #1b1d23;
+  --bg-editor: #181a1f;
+  --text-main: #abb2bf;
+  --text-muted: #5c6370;
+  --text-subtle: #3e4451;
+
+  --color-accent: #61afef;
+  --color-cyan: #56b6c2;
+  --color-pink: #c678dd;
+  --color-yellow: #e5c07b;
+  --color-correct: #98c379;
+  --color-error: #e06c75;
+  --color-extra: #d19a66;
+  --color-untyped: #4b5263;
+
+  --caret-color: #528bff;
+  --border-color: #2c313a;
+}
+
+[data-theme="monokai"] {
+  --bg-primary: #272822;
+  --bg-secondary: #1e1f1c;
+  --bg-editor: #191a17;
+  --text-main: #f8f8f2;
+  --text-muted: #75715e;
+  --text-subtle: #49483e;
+
+  --color-accent: #f92672;
+  --color-cyan: #66d9ef;
+  --color-pink: #fd971f;
+  --color-yellow: #e6db74;
+  --color-correct: #a6e22e;
+  --color-error: #f92672;
+  --color-extra: #ae81ff;
+  --color-untyped: #59584b;
+
+  --caret-color: #f8f8f0;
+  --border-color: #3e3d32;
+}
+
+[data-theme="cyberpunk"] {
+  --bg-primary: #120428;
+  --bg-secondary: #0a0118;
+  --bg-editor: #05000e;
+  --text-main: #00ffcc;
+  --text-muted: #794d9b;
+  --text-subtle: #4a216b;
+
+  --color-accent: #fcee0a;
+  --color-cyan: #00f0ff;
+  --color-pink: #ff0055;
+  --color-yellow: #fcee0a;
+  --color-correct: #00ff66;
+  --color-error: #ff0055;
+  --color-extra: #ff9900;
+  --color-untyped: #482367;
+
+  --caret-color: #00f0ff;
+  --border-color: #ff005544;
+}
+
+[data-theme="nord"] {
+  --bg-primary: #2e3440;
+  --bg-secondary: #272c36;
+  --bg-editor: #222630;
+  --text-main: #eceff4;
+  --text-muted: #616e88;
+  --text-subtle: #434c5e;
+
+  --color-accent: #88c0d0;
+  --color-cyan: #8fbcbb;
+  --color-pink: #b48ead;
+  --color-yellow: #ebcb8b;
+  --color-correct: #a3be8c;
+  --color-error: #bf616a;
+  --color-extra: #d08770;
+  --color-untyped: #4c566a;
+
+  --caret-color: #88c0d0;
+  --border-color: #3b4252;
+}
+
+[data-theme="tokyo_night"] {
+  --bg-primary: #1a1b26;
+  --bg-secondary: #16161e;
+  --bg-editor: #101017;
+  --text-main: #a9b1d6;
+  --text-muted: #565f89;
+  --text-subtle: #3b4261;
+
+  --color-accent: #7aa2f7;
+  --color-cyan: #7dcfff;
+  --color-pink: #bb9af7;
+  --color-yellow: #e0af68;
+  --color-correct: #9ece6a;
+  --color-error: #f7768e;
+  --color-extra: #ff9e64;
+  --color-untyped: #414868;
+
+  --caret-color: #7aa2f7;
+  --border-color: #24283b;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-primary);
+  color: var(--text-main);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Caret Blinking Animation */
+.animate-caret {
+  animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* Smooth Caret movement */
+.caret-smooth {
+  transition: left 0.05s ease-out, top 0.05s ease-out;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+.glass-panel {
+  background-color: rgba(24, 24, 37, 0.7);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-color);
+}
+
+.font-code {
+  font-family: 'JetBrains Mono', 'Fira Code', 'Source Code Pro', monospace;
+}
